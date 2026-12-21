@@ -7,6 +7,10 @@ optimized_chunks/
   cards/
     atm/
       daily_withdrawal_limit.md
+      alternates/
+        daily_withdrawal_limit/
+          how_much_can_i_withdraw.md
+          maximum_per_day.md
 glossary/
   catalog.json
   index.md
@@ -14,6 +18,10 @@ glossary/
     index.md
     atm/
       index.md
+      alternates/
+        index.md
+        daily_withdrawal_limit/
+          index.md
 ```
 
 `original_docs/` contains only exact byte copies of the supplied source files. Preserve source filenames and any useful provided directory hierarchy. If filenames collide, place the copies in distinct source directories. For an explicitly supplied replacement with a different filename, retain the supplied filename and preserve its identity through the catalog and Git history.
@@ -38,9 +46,9 @@ The Example Card daily ATM withdrawal limit is 500 USD.
 
 ## Question variants
 
-- Store each variant under the base chunk's topic path with a stable, distinct filename. Prefer a short phrase that identifies the alternate wording. Use the same approach for its unit ID. Reuse existing variants when rerunning the same request. Add further variants when the user asks for more.
+- Within the base chunk's topic directory, put new variants under `alternates/<base_chunk_stem>/`. The base stem is the original chunk's filename without `.md`. Use stable, distinct filenames and unit IDs based on the alternate wording. Find existing variants by their catalog entries, including entries created before the folder convention. Reuse them when rerunning the same request. Add further variants when the user asks for more. Move older variants into the new layout when the user requests reorganization, keeping their unit IDs and updating the chunk paths in the catalog.
 - Add a `reformulated` entry under the base unit's source in the catalog. Use the alternate question as the title. Use the base source locator with a unique suffix such as `(question variant 1)`. In the note, identify the base unit by ID and say that the question was rephrased and the answer copied exactly. The suffixed locator points to the same original Q&A.
-- For example, a variant of `card_faq_daily_atm_limit` might use the ID `card_faq_daily_atm_limit_how_much`, the path `optimized_chunks/cards/atm/daily_withdrawal_limit_how_much.md`, and the locator `Page 2, ATM withdrawals, question 3 (question variant 1)`. A suitable note is “Rephrased the question from card_faq_daily_atm_limit and copied its answer exactly.”
+- For example, a variant of `card_faq_daily_atm_limit` might use the ID `card_faq_daily_atm_limit_how_much`, the path `optimized_chunks/cards/atm/alternates/daily_withdrawal_limit/how_much_can_i_withdraw.md`, and the locator `Page 2, ATM withdrawals, question 3 (question variant 1)`. A suitable note is “Rephrased the question from card_faq_daily_atm_limit and copied its answer exactly.”
 
 ```text
 Product: Example Card
