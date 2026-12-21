@@ -1,6 +1,6 @@
 ---
 name: genesys-knowledge-chunker
-description: Create or update Git-tracked knowledge chunks for Genesys Fabric Knowledge. Convert documents into stand-alone articles or Q&A files of at most 300 characters including metadata, name products or services where the source uses vague references, preserve originals, and report retrieval issues.
+description: Create or update Git-tracked knowledge chunks for Genesys Fabric Knowledge. Convert documents into standalone articles or Q&A files, or create separate Q&A chunks with alternate question wording and the same answer on request. Keep each file within 300 characters including metadata, preserve originals, and report retrieval issues.
 ---
 
 # Genesys Knowledge Chunker
@@ -19,9 +19,18 @@ Read [the repository workflow](references/repository.md) for preflight, source r
 4. Count the entire UTF-8 file as Unicode code points, including metadata, formatting characters, whitespace, and any final newline. The limit is 300. If a unit exceeds the limit after naming its subject, shorten optional metadata first. If needed, minimally condense the wording in its original language, keeping the explicit subject wherever it identifies the claim or question. Preserve every substantive claim, question intent, condition, exception, amount, date, and qualifier. Compare the result back to the full original and record why it was reformulated. When a faithful, self-contained version cannot fit, create a withheld catalog entry with the source locator and specific reason. Apply the same reporting path to unreadable material. Never publish a partial or over-limit chunk.
 5. Use one file per emitted unit. Save it under a meaningful product, service, or topic path such as `optimized_chunks/cards/atm/daily_withdrawal_limit.md`. Use lowercase ASCII letters, digits, and single underscores for folder names and filename stems. The `.md` extension supplies the only dot. Keep names stable when an updated source still covers the same unit. Resolve name collisions with meaningful source-backed qualifiers or a stable source identifier.
 
+## Add alternate questions on request
+
+1. Identify the selected Q&A and its source entry in the committed catalog. Use the accepted question and answer from the tracked chunk, or from the validated base chunk when variants are requested during initial processing. Keep the base chunk and source document intact.
+2. Create the requested number of additional question phrasings in the base question's language unless the user asks for a different question language. Make each phrasing natural and meaningfully distinct from the base question and any existing variants. Keep the named subject, intent, scope, and conditions. Read each question with the existing answer to confirm that it answers the same question in full.
+3. Save one new chunk per variant, with the base answer copied exactly, including its label and formatting. Carry over the base metadata and shorten optional metadata if needed without losing scope. Apply the 300-character limit to each file. If fewer faithful, distinct questions fit than requested, report the shortfall and the reason. Use the [variant catalog and naming rules](references/output.md#question-variants).
+4. Review, validate, and commit the new chunks and catalog changes through the normal workflow. Report which base chunk was used and how many variants were added.
+
 ## Review search quality
 
 Compare the source inventory and candidate chunks against one another and against overlapping existing chunks. Look for incompatible claims under the same scope, near-identical titles or questions with different answers, ambiguous names and acronyms, vague references, and missing product, audience, geography, channel, version, or date distinctions. Distinguish scope differences using source evidence, and try representative search phrases against overlapping candidates to identify plausible retrieval collisions. A local review cannot establish actual Genesys ranking behavior.
+
+Include variants in the overlap review. Treat intentional same-answer paraphrases of one base Q&A as expected overlap. Record conflicts or collisions involving other units under the usual rules.
 
 Process each affected unit through the usual chunking rules. Preserve competing claims and unknown scope. Record each finding in the catalog with the affected unit IDs, exact source evidence or brief excerpts, and likely search impact. Keep the review in `glossary/` and highlight findings to the user even when all affected chunks fit. Recheck affected findings on updates, including conflicts with unchanged documents.
 

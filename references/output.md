@@ -24,8 +24,8 @@ glossary/
 Product: Example Card
 Topic: ATM withdrawals
 
-What is the Example Card daily withdrawal limit?
-The Example Card daily withdrawal limit is 500 USD.
+What is the Example Card daily ATM withdrawal limit?
+The Example Card daily ATM withdrawal limit is 500 USD.
 ```
 
 `glossary/catalog.json` is the editable provenance and review list. Run the validator with `--render` after editing it. The root `index.md` links each source to all its units, reports withheld units and search findings, and links the mirrored indexes. The mirror follows `optimized_chunks/` and gives each directory its own `index.md`, with links to the chunks, source locations, and any child directories. Edit the catalog to change the rendered indexes.
@@ -36,11 +36,25 @@ The Example Card daily withdrawal limit is 500 USD.
 - Edit the whole referring phrase as needed. Keep articles and conjunctions that serve a grammatical function. For example, under an `Example Card` heading, “Can I renew it online?” becomes “Can I renew the Example Card online?” An answer such as “Yes, it can be renewed in the app.” becomes “Yes, the Example Card can be renewed in the app.” In “The guide says that the Example Card can be renewed online,” `that` introduces a clause and the product is already explicit. Keep the rest of the original wording unless a size edit is required.
 - Read each part without its heading, metadata, or neighboring chunks. Name the entity wherever its identity would otherwise be unclear. A clear reference within that part can remain when repetition would add no retrieval value. Use a shorter source-attested name when it uniquely identifies the same entity. Never guess. If, for example, an answer says “It expires in 30 days” after mentioning both a voucher and a card, preserve that unresolved reference and record an `ambiguity` finding with both possibilities. Process the unit under the usual size and fidelity rules.
 
+## Question variants
+
+- Store each variant under the base chunk's topic path with a stable, distinct filename. Prefer a short phrase that identifies the alternate wording. Use the same approach for its unit ID. Reuse existing variants when rerunning the same request. Add further variants when the user asks for more.
+- Add a `reformulated` entry under the base unit's source in the catalog. Use the alternate question as the title. Use the base source locator with a unique suffix such as `(question variant 1)`. In the note, identify the base unit by ID and say that the question was rephrased and the answer copied exactly. The suffixed locator points to the same original Q&A.
+- For example, a variant of `card_faq_daily_atm_limit` might use the ID `card_faq_daily_atm_limit_how_much`, the path `optimized_chunks/cards/atm/daily_withdrawal_limit_how_much.md`, and the locator `Page 2, ATM withdrawals, question 3 (question variant 1)`. A suitable note is “Rephrased the question from card_faq_daily_atm_limit and copied its answer exactly.”
+
+```text
+Product: Example Card
+Topic: ATM withdrawals
+
+How much can I withdraw from ATMs each day with the Example Card?
+The Example Card daily ATM withdrawal limit is 500 USD.
+```
+
 ## Catalog fields
 
 - `sources` is a list. Each source has a repository-relative `path` under `original_docs/`, a lowercase hex `sha256` calculated from the incoming original bytes, and a nonempty `units` list.
 - Each unit has a stable, globally unique snake_case `id`, a `title`, and a precise `locator` in its source. Add the page, heading, question number, spreadsheet row or cell range, or line span as needed. Make locations distinct within each source. Retain an ID across revisions when the underlying unit is still the same.
-- An emitted unit has a `chunk` path and `mode` set to `verbatim` or `reformulated`. Use `reformulated` for reference substitutions or condensation. In `note`, identify the original referring phrase, the replacement, and the source evidence for the name. Describe any additional condensation and how it preserves meaning. A withheld unit has `mode` set to `withheld` and a `note` explaining the specific blocker. When none of a file can be read, use a withheld entry with a location such as `Entire document` and explain the extraction failure.
+- An emitted unit has a `chunk` path and `mode` set to `verbatim` or `reformulated`. Use `reformulated` for reference substitutions, condensation, or [requested question variants](#question-variants). For reference substitutions, identify the original referring phrase, the replacement, and the source evidence for the name in `note`. Describe any additional condensation and how it preserves meaning. A withheld unit has `mode` set to `withheld` and a `note` explaining the specific blocker. When none of a file can be read, use a withheld entry with a location such as `Entire document` and explain the extraction failure.
 - `findings` is a list, empty when the comparison finds no issues. Each finding has a `kind` of `conflict`, `collision`, or `ambiguity`, a list of affected unit IDs in `units`, and a `detail` describing the evidence, scope, and likely retrieval impact. Use at least two IDs for a conflict or collision. Cite the exact values or wording producing the issue, identifying which item each comes from.
 
 ```json
@@ -56,7 +70,7 @@ The Example Card daily withdrawal limit is 500 USD.
           "locator": "Page 2, ATM withdrawals, question 3",
           "chunk": "optimized_chunks/cards/atm/daily_withdrawal_limit.md",
           "mode": "reformulated",
-          "note": "Qualified ‘the daily withdrawal limit’ as ‘the Example Card daily withdrawal limit’ in the question and answer, based on the Example Card section heading."
+          "note": "Qualified ‘the daily ATM withdrawal limit’ as ‘the Example Card daily ATM withdrawal limit’ in the question and answer, based on the Example Card section heading."
         },
         {
           "id": "card_faq_fee_schedule",
