@@ -1,0 +1,73 @@
+# Output contract
+
+```text
+original_docs/
+  Card FAQ.pdf
+optimized_chunks/
+  cards/
+    atm/
+      daily_withdrawal_limit.md
+glossary/
+  catalog.json
+  index.md
+  cards/
+    index.md
+    atm/
+      index.md
+```
+
+`original_docs/` contains only exact byte copies of the supplied source files. Preserve source filenames and any useful provided directory hierarchy. If filenames collide, place the copies in distinct source directories. For an explicitly supplied replacement with a different filename, retain the supplied filename and preserve its identity through the catalog and Git history.
+
+`optimized_chunks/` contains only upload chunks, with at least one topic directory per file. The default file format is standalone UTF-8 Markdown with LF line endings, no byte-order mark, and a blank line between metadata and body. Write plain metadata lines using `Product`, `Service`, or `Topic`, with optional `Scope`. Every used key has a non-empty value and appears once. Use at least one of the three main keys. A Q&A can retain its original labels or have the question and answer on separate lines. The entire saved file must fit, including any newline added by the writer.
+
+```text
+Product: Example Card
+Topic: ATM withdrawals
+
+What is the Example Card daily withdrawal limit?
+The Example Card daily withdrawal limit is 500 USD.
+```
+
+`glossary/catalog.json` is the editable provenance and review list. Run the validator with `--render` after editing it. The root `index.md` links each source to all its units, reports withheld units and search findings, and links the mirrored indexes. The mirror follows `optimized_chunks/` and gives each directory its own `index.md`, with links to the chunks, source locations, and any child directories. Edit the catalog to change the rendered indexes.
+
+## Make the subject explicit
+
+- Read the verified source heading, neighboring text, definitions, and the complete Q&A to identify what each reference means. Check pronouns (`it`, `they`, `its`), stand-ins (`this`, `that`, `those`), generic noun phrases (`the service`, `the card`), and implied subjects in the original language. If the name is established, use its source spelling and grammatical form. Keep distinct products, actions, people, and limits distinct, especially in comparative articles and instructions.
+- Edit the whole referring phrase as needed. Keep articles and conjunctions that serve a grammatical function. For example, under an `Example Card` heading, “Can I renew it online?” becomes “Can I renew the Example Card online?” An answer such as “Yes, it can be renewed in the app.” becomes “Yes, the Example Card can be renewed in the app.” In “The guide says that the Example Card can be renewed online,” `that` introduces a clause and the product is already explicit. Keep the rest of the original wording unless a size edit is required.
+- Read each part without its heading, metadata, or neighboring chunks. Name the entity wherever its identity would otherwise be unclear. A clear reference within that part can remain when repetition would add no retrieval value. Use a shorter source-attested name when it uniquely identifies the same entity. Never guess. If, for example, an answer says “It expires in 30 days” after mentioning both a voucher and a card, preserve that unresolved reference and record an `ambiguity` finding with both possibilities. Process the unit under the usual size and fidelity rules.
+
+## Catalog fields
+
+- `sources` is a list. Each source has a repository-relative `path` under `original_docs/`, a lowercase hex `sha256` calculated from the incoming original bytes, and a nonempty `units` list.
+- Each unit has a stable, globally unique snake_case `id`, a `title`, and a precise `locator` in its source. Add the page, heading, question number, spreadsheet row or cell range, or line span as needed. Make locations distinct within each source. Retain an ID across revisions when the underlying unit is still the same.
+- An emitted unit has a `chunk` path and `mode` set to `verbatim` or `reformulated`. Use `reformulated` for reference substitutions or condensation. In `note`, identify the original referring phrase, the replacement, and the source evidence for the name. Describe any additional condensation and how it preserves meaning. A withheld unit has `mode` set to `withheld` and a `note` explaining the specific blocker. When none of a file can be read, use a withheld entry with a location such as `Entire document` and explain the extraction failure.
+- `findings` is a list, empty when the comparison finds no issues. Each finding has a `kind` of `conflict`, `collision`, or `ambiguity`, a list of affected unit IDs in `units`, and a `detail` describing the evidence, scope, and likely retrieval impact. Use at least two IDs for a conflict or collision. Cite the exact values or wording producing the issue, identifying which item each comes from.
+
+```json
+{
+  "sources": [
+    {
+      "path": "original_docs/Card FAQ.pdf",
+      "sha256": "replace this with the SHA-256 of the supplied original",
+      "units": [
+        {
+          "id": "card_faq_daily_atm_limit",
+          "title": "Daily withdrawal limit",
+          "locator": "Page 2, ATM withdrawals, question 3",
+          "chunk": "optimized_chunks/cards/atm/daily_withdrawal_limit.md",
+          "mode": "reformulated",
+          "note": "Qualified ‘the daily withdrawal limit’ as ‘the Example Card daily withdrawal limit’ in the question and answer, based on the Example Card section heading."
+        },
+        {
+          "id": "card_faq_fee_schedule",
+          "title": "International fee schedule",
+          "locator": "Page 4, International fee schedule",
+          "mode": "withheld",
+          "note": "The regional fee tiers and their exceptions cannot all fit with metadata in 300 characters."
+        }
+      ]
+    }
+  ],
+  "findings": []
+}
+```
